@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>companyprofile</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
       rel="stylesheet"
@@ -13,26 +13,24 @@
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&display=swap"
       rel="stylesheet"
     />
-   
   </head>
-</body>
-</html>
 
   <body>
     <header>
       <div><img class="logo" src="/asset/logo.png" alt="logo" /></div>
       <nav>
-        <a class="nav-link">Home</a>
+        <a class="nav-link" href="#">Home</a>
         <a href="#profile" class="nav-link">Our Profile</a>
-        <a class="nav-link">Portofolio</a>
+        <a class="nav-link" href="#">Portofolio</a>
         <a href="#pesan" class="nav-link">Message Us</a>
       </nav>
     </header>
+
     <main>
       <section class="sec1">
         <div class="background"></div>
         <div class="headline">
-          <h1><span id="username"></span>Hi User, Welcome to our website</h1>
+          <h1>Hi <span id="username">User</span>, Welcome to our website</h1>
           <p id="profile">
             KONEKRI is a technology startup dedicated to accelerating digital
             innovation through an integrated platform that connects ideas,
@@ -46,6 +44,7 @@
           </p>
         </div>
       </section>
+
       <section class="sec2">
         <h2 class="f1">Our Headquarter</h2>
 
@@ -64,36 +63,47 @@
       </section>
 
       <section class="sec3">
+        <!-- FORM -->
         <div class="userinput">
           <h1 id="pesan" class="pesan">Message Us</h1>
-          <label>Name:</label>
-          <input id="name" type="text" placeholder="Nama" />
-          <br />
-          <label>Date</label>
-          <input id="date" type="date" />
-          <br />
-          <div>
-            <p>Jenis Kelamin</p>
-            <input
-              id="laki-laki"
-              name="gender"
-              type="radio"
-              value="laki laki"
-            />
-            <label for="laki-laki">Laki-laki</label>
-            <input
-              id="perempuan"
-              name="gender"
-              type="radio"
-              value="perempuan"
-            />
-            <label for="perempuan">Perempuan</label>
-          </div>
-          <br />
-          <label for="">Pesan</label>
-          <textarea id="messageForm" placeholder="Pesan"></textarea>
-          <button type="submit">Submit</button>
+          <form id="message-form">
+            <label for="name">Name:</label>
+            <input id="name" type="text" placeholder="Nama" required />
+            <br />
+
+            <label for="date">Date:</label>
+            <input id="date" type="date" required />
+            <br />
+
+            <div>
+              <p>Jenis Kelamin</p>
+              <input
+                id="laki-laki"
+                name="gender"
+                type="radio"
+                value="Laki-laki"
+                required
+              />
+              <label for="laki-laki">Laki-laki</label>
+
+              <input
+                id="perempuan"
+                name="gender"
+                type="radio"
+                value="Perempuan"
+              />
+              <label for="perempuan">Perempuan</label>
+            </div>
+            <br />
+
+            <label for="messageForm">Pesan:</label>
+            <textarea id="messageForm" placeholder="Pesan" required></textarea>
+
+            <button type="submit">Submit</button>
+          </form>
         </div>
+
+        <!-- OUTPUT -->
         <div class="userinput" id="output">
           <p><strong>Current time:</strong> <span id="current-time">-</span></p>
           <p><strong>Nama:</strong> <span id="out-nama">-</span></p>
@@ -102,10 +112,12 @@
           <p><strong>Pesan:</strong> <span id="out-pesan">-</span></p>
         </div>
       </section>
+
       <footer class="kaki">
         <p>Created by: Muhammad Azmi Rahman Nasution</p>
       </footer>
     </main>
-     <script src="script.js" defer></script>
+
+    <script src="/script.js" defer></script>
   </body>
 </html>
