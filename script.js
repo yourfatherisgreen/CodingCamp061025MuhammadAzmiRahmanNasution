@@ -29,7 +29,6 @@ document.addEventListener("DOMContentLoaded", function () {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    // Ambil nilai dari form
     const nama = nameInput.value.trim();
     const tanggal = dateInput.value;
     const pesan = messageInput.value.trim();
@@ -42,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    // Validasi sederhana
+ 
     if (!nama || !tanggal || !gender || !pesan) {
       alert("Semua field wajib diisi!");
       return;
