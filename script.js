@@ -1,43 +1,63 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("messageForm");
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("message-form");
+  const nameInput = document.getElementById("name");
+  const dateInput = document.getElementById("date");
+  const messageInput = document.getElementById("messageForm");
+  const genderInputs = document.getElementsByName("gender");
+
   const outNama = document.getElementById("out-nama");
   const outTanggal = document.getElementById("out-tanggal");
   const outGender = document.getElementById("out-gender");
   const outPesan = document.getElementById("out-pesan");
-  const currentTime = document.getElementById("current-time");
+  const outTime = document.getElementById("current-time");
 
-  function updateClock() {
-    currentTime.textContent = new Date().toLocaleString("id-ID");
+  // Fungsi untuk update waktu saat ini
+  function updateTime() {
+    const now = new Date();
+    const timeString = now.toLocaleString("id-ID", {
+      dateStyle: "full",
+      timeStyle: "medium",
+    });
+    outTime.textContent = timeString;
   }
-  updateClock();
-  setInterval(updateClock, 1000);
 
-  if (!form) {
-    console.error("messageForm not found in DOM");
-    return;
-  }
+  // Jalankan fungsi waktu setiap detik
+  setInterval(updateTime, 1000);
+  updateTime();
 
-  form.addEventListener("submit", (ev) => {
-    ev.preventDefault();
+  // Ketika form disubmit
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-    const nama = document.getElementById("name").value.trim();
-    const tanggal = document.getElementById("date").value;
-    const genderInput = document.querySelector('input[name="gender"]:checked');
-    const gender = genderInput ? genderInput.value : "-";
-    const pesan = document.getElementById("message").value.trim();
+    // Ambil nilai dari form
+    const nama = nameInput.value.trim();
+    const tanggal = dateInput.value;
+    const pesan = messageInput.value.trim();
+    let gender = "";
 
-    if (!nama) {
-      alert("Nama wajib diisi");
+    for (const g of genderInputs) {
+      if (g.checked) {
+        gender = g.value;
+        break;
+      }
+    }
+
+    // Validasi sederhana
+    if (!nama || !tanggal || !gender || !pesan) {
+      alert("Semua field wajib diisi!");
       return;
     }
 
-    outNama.textContent = nama || "-";
-    outTanggal.textContent = tanggal
-      ? new Date(tanggal).toLocaleDateString("id-ID")
-      : "-";
+    outNama.textContent = nama;
+    outTanggal.textContent = tanggal;
     outGender.textContent = gender;
-    outPesan.textContent = pesan || "-";
+    outPesan.textContent = pesan;
 
-    console.log("submitted", { nama, tanggal, gender, pesan });
+    
+    const usernameSpan = document.getElementById("username");
+    usernameSpan.textContent = nama;
+
+    // Reset form setelah submit
+    form.reset();
   });
 });
